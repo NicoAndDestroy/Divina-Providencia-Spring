@@ -1,0 +1,13 @@
+spring.application.name=divina-providencia-spring
+
+spring.datasource.url=jdbc:mysql://localhost:3306/divina_providencia?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Bogota
+spring.datasource.username=root
+spring.datasource.password=TU_CONTRASENA_MYSQL
+
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+
+spring.thymeleaf.cache=false

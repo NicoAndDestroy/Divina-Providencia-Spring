@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario de alojamiento</title>
+</head>
+
+<body>
+
+    <h1>Formulario de alojamiento</h1>
+
+    <form th:action="@{/alojamientos/guardar}"
+          th:object="${alojamiento}"
+          method="post">
+
+        <!--
+            El ID viaja oculto.
+            Si está vacío, JPA crea un alojamiento nuevo.
+            Si ya existe, JPA actualiza el alojamiento.
+        -->
+        <input type="hidden"
+               th:field="*{idAlojamiento}">
+
+        <!--
+            Por ahora utilizamos el usuario administrador
+            creado anteriormente en la base de datos.
+        -->
+        <input type="hidden"
+               th:field="*{idUsuario}">
+
+        <div>
+            <label for="nombre">Nombre</label>
+
+            <input id="nombre"
+                   type="text"
+                   th:field="*{nombre}">
+
+            <div th:if="${#fields.hasErrors('nombre')}"
+                 th:errors="*{nombre}">
+            </div>
+        </div>
+
+        <br>
+
+        <div>
+            <label for="descripcion">Descripción</label>
+
+            <textarea id="descripcion"
+                      th:field="*{descripcion}">
+            </textarea>
+
+            <div th:if="${#fields.hasErrors('descripcion')}"
+                 th:errors="*{descripcion}">
+            </div>
+        </div>
+
+        <br>
+
+        <div>
+            <label for="capacidad">Capacidad</label>
+
+            <input id="capacidad"
+                   type="number"
+                   min="1"
+                   th:field="*{capacidad}">
+
+            <div th:if="${#fields.hasErrors('capacidad')}"
+                 th:errors="*{capacidad}">
+            </div>
+        </div>
+
+        <br>
+
+        <div>
+            <label for="precio">Precio por noche</label>
+
+            <input id="precio"
+                   type="number"
+                   min="0.01"
+                   step="0.01"
+                   th:field="*{precio}">
+
+            <div th:if="${#fields.hasErrors('precio')}"
+                 th:errors="*{precio}">
+            </div>
+        </div>
+
+        <br>
+
+        <button type="submit">
+            Guardar alojamiento
+        </button>
+
+    </form>
+
+    <p>
+        <a th:href="@{/alojamientos}">
+            Volver al listado
+        </a>
+    </p>
+
+</body>
+</html>

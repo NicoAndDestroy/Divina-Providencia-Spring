@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de alojamientos</title>
+</head>
+
+<body>
+
+    <h1>Gestión de alojamientos</h1>
+
+    <p>
+        <a th:href="@{/alojamientos/nuevo}">
+            Registrar nuevo alojamiento
+        </a>
+    </p>
+
+    <table border="1">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Capacidad</th>
+                <th>Precio</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr th:each="alojamiento : ${alojamientos}">
+
+                <td th:text="${alojamiento.idAlojamiento}">
+                    1
+                </td>
+
+                <td th:text="${alojamiento.nombre}">
+                    Nombre
+                </td>
+
+                <td th:text="${alojamiento.descripcion}">
+                    Descripción
+                </td>
+
+                <td th:text="${alojamiento.capacidad}">
+                    4
+                </td>
+
+                <td th:text="${alojamiento.precio}">
+                    350000
+                </td>
+
+               <td>
+
+    <a th:href="@{/alojamientos/editar/{id}(id=${alojamiento.idAlojamiento})}">
+        Editar
+    </a>
+
+    |
+
+    <a th:href="@{/alojamientos/eliminar/{id}(id=${alojamiento.idAlojamiento})}"
+       onclick="return confirm('¿Seguro que deseas eliminar este alojamiento?');">
+        Eliminar
+    </a>
+
+</td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</body>
+</html>
