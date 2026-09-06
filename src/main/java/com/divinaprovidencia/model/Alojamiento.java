@@ -7,10 +7,12 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
 
@@ -31,8 +33,12 @@ public class Alojamiento {
     private Integer idAlojamiento;
 
     @NotBlank(message = "El nombre es obligatorio.")
-    @Column(name = "nombre", nullable = false, length = 100)
-    private String nombre;
+@Size(
+    max = 100,
+    message = "El nombre no puede superar los 100 caracteres."
+)
+@Column(name = "nombre", nullable = false, length = 100)
+private String nombre;
 
     @NotBlank(message = "La descripción es obligatoria.")
     @Column(name = "descripcion", nullable = false, columnDefinition = "TEXT")
@@ -44,9 +50,14 @@ public class Alojamiento {
     private Integer capacidad;
 
     @NotNull(message = "El precio es obligatorio.")
-    @Positive(message = "El precio debe ser mayor que cero.")
-    @Column(name = "precio", nullable = false, precision = 10, scale = 2)
-    private BigDecimal precio;
+@Positive(message = "El precio debe ser mayor que cero.")
+@Digits(
+    integer = 8,
+    fraction = 2,
+    message = "El precio permite máximo 8 dígitos enteros y 2 decimales."
+)
+@Column(name = "precio", nullable = false, precision = 10, scale = 2)
+private BigDecimal precio;
 
     @Column(name = "id_usuario", nullable = false)
     private Integer idUsuario;
